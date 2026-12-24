@@ -2,88 +2,36 @@
 <script>
   const form = document.getElementById("contactForm");
   const pickup = document.getElementById("pickup");
-  const formErrors = document.getElementById("formErrors");
-  const errorList = document.getElementById("errorList");
-
-  // Disable the browser's default one-at-a-time validation
-  form.noValidate = true;
 
   form.addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    let errors = [];
+    const today = new Date();
 
-    const name = document.getElementById("name");
-    const email = document.getElementById("email");
-    const request = document.getElementById("request");
-    const details = document.getElementById("details");
+    const currentDate =
+      today.getFullYear() + "-" +
+      String(today.getMonth() + 1).padStart(2, "0") + "-" +
+      String(today.getDate()).padStart(2, "0");
 
-    // Check all required fields
-    if (name.value.trim() === "") {
-      errors.push("Please fill out Name.");
-    }
+    // Check if pickup date is in the past
+    if (pickup.value !== "" && pickup.value < currentDate) {
 
-    if (email.value.trim() === "") {
-      errors.push("Please fill out Email.");
-    } else if (!email.validity.valid) {
-      errors.push("Please enter a valid Email address.");
-    }
+      event.preventDefault();
 
-    if (pickup.value === "") {
-      errors.push("Please fill out Pickup date.");
-    } else {
-      const today = new Date();
+      pickup.setCustomValidity("Please choose a different date.");
 
-      const currentDate =
-        today.getFullYear() + "-" +
-        String(today.getMonth() + 1).padStart(2, "0") + "-" +
-        String(today.getDate()).padStart(2, "0");
-
-      if (pickup.value < currentDate) {
-        errors.push("Please choose a different date.");
-      }
-    }
-
-    if (!request.value) {
-      errors.push("Please select a Request type.");
-    }
-
-    if (details.value.trim() === "") {
-      errors.push("Please fill out Item details or question.");
-    }
-
-    // Show all errors together
-    errorList.innerHTML = "";
-
-    if (errors.length > 0) {
-
-      errors.forEach(function(error) {
-        const li = document.createElement("li");
-        li.textContent = error;
-        errorList.appendChild(li);
-      });
-
-      formErrors.style.display = "block";
-
-      formErrors.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
+      pickup.reportValidity();
 
     } else {
 
-      formErrors.style.display = "none";
-      form.submit();
+      pickup.setCustomValidity("");
 
     }
+
   });
 
-  // Hide errors when the customer starts correcting the form
-  form.addEventListener("input", function() {
-    formErrors.style.display = "none";
+  // Remove the date error when the customer changes the date
+  pickup.addEventListener("change", function() {
+    pickup.setCustomValidity("");
   });
 
-  form.addEventListener("change", function() {
-    formErrors.style.display = "none";
-  });
 </script>
