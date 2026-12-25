@@ -1,6 +1,6 @@
 "use strict";
 
-// Keep the footer year current.
+// Show the current year in the footer.
 document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
@@ -12,7 +12,7 @@ const productCards = Array.from(document.querySelectorAll(".product-card"));
 const noResults = document.querySelector("#no-results");
 
 function filterProducts() {
-  if (!productCards.length) return;
+  if (productCards.length === 0) return;
 
   const searchText = (searchInput?.value || "").trim().toLowerCase();
   const selectedCategory = categoryFilter?.value || "all";
@@ -38,10 +38,11 @@ function filterProducts() {
 searchInput?.addEventListener("input", filterProducts);
 categoryFilter?.addEventListener("change", filterProducts);
 
-// Contact form: opens an email draft. A server is needed to send the form
-// directly from the website.
+// Open the visitor's email app with the contact form details.
+// This does not send the message automatically.
 const contactForm = document.querySelector("#contact-form");
 const formStatus = document.querySelector("#form-status");
+const bakeryEmail = "orders@yourbakery.com";
 
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -60,15 +61,14 @@ contactForm?.addEventListener("submit", (event) => {
 
   if (formStatus) {
     formStatus.textContent =
-      "Your email app should open with the message. If it doesn't, contact the bakery directly.";
+      "Your email app should open with the message. You will need to press Send there.";
   }
 
   window.location.href =
-    `mailto:hello@example.com?subject=${subject}&body=${body}`;
+    `mailto:${bakeryEmail}?subject=${subject}&body=${body}`;
 });
 
-// Audio: controls remain user-operated. Rewind the ended track so the next
-// press of Play starts from the beginning.
+// Rewind audio after playback ends. The visitor can press Play to replay it.
 document.querySelectorAll("audio").forEach((audio) => {
   audio.addEventListener("ended", () => {
     audio.currentTime = 0;
