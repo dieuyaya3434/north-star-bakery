@@ -131,7 +131,6 @@ audio {
 .product-filters label {
   display: grid;
   gap: 0.35rem;
-  font-size: 0.95rem;
 }
 
 .product-filters input,
@@ -169,8 +168,7 @@ audio {
   font-size: 1.25rem;
 }
 
-.no-results,
-.note {
+.no-results {
   color: #66574d;
 }
 
