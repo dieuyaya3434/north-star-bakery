@@ -1,37 +1,121 @@
 
-<script>
-  const form = document.getElementById("contactForm");
-  const pickup = document.getElementById("pickup");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Sweet Crumbs Bakery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
 
-  form.addEventListener("submit", function(event) {
+<header class="header">
+    <a href="index.html" class="logo">Sweet Crumbs<span>.</span></a>
 
-    const today = new Date();
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
 
-    const currentDate =
-      today.getFullYear() + "-" +
-      String(today.getMonth() + 1).padStart(2, "0") + "-" +
-      String(today.getDate()).padStart(2, "0");
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="products.html">Our Products</a>
+        <a href="contact.html" class="active">Contact</a>
+        <span class="cart-count">Cart: 0</span>
+    </nav>
+</header>
 
-    // Check if pickup date is in the past
-    if (pickup.value !== "" && pickup.value < currentDate) {
+<main>
+    <section class="page-banner">
+        <p class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p>
+        <h1>Contact Our Bakery</h1>
+        <p>Have a question or want to place an order? Get in touch!</p>
+    </section>
 
-      event.preventDefault();
+    <section class="section contact-section">
 
-      pickup.setCustomValidity("Please choose a different date.");
+        <div class="contact-details">
+            <h2>Let's Talk!</h2>
+            <p>
+                Whether you need a birthday cake, fresh pastries,
+                or simply want to ask a question, we are happy to help.
+            </p>
 
-      pickup.reportValidity();
+            <div class="contact-item">
+                <span>📍</span>
+                <div>
+                    <h3>Our Location</h3>
+                    <p>123 Bakery Street, Your City</p>
+                </div>
+            </div>
 
-    } else {
+            <div class="contact-item">
+                <span>📞</span>
+                <div>
+                    <h3>Phone</h3>
+                    <p>+1 234 567 8900</p>
+                </div>
+            </div>
 
-      pickup.setCustomValidity("");
+            <div class="contact-item">
+                <span>✉️</span>
+                <div>
+                    <h3>Email</h3>
+                    <p>hello@sweetcrumbs.com</p>
+                </div>
+            </div>
 
-    }
+            <div class="contact-item">
+                <span>🕒</span>
+                <div>
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Saturday: 8 AM - 6 PM</p>
+                    <p>Sunday: 9 AM - 3 PM</p>
+                </div>
+            </div>
+        </div>
 
-  });
+        <div class="contact-form-container">
+            <h2>Send Us a Message</h2>
 
-  // Remove the date error when the customer changes the date
-  pickup.addEventListener("change", function() {
-    pickup.setCustomValidity("");
-  });
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name" required>
+                </div>
 
-</script>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject"
+                           placeholder="What is your message about?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message" rows="6"
+                              placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Send Message</button>
+
+                <p id="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+
+    </section>
+</main>
+
+<footer class="footer">
+    <h2>Sweet Crumbs<span>.</span></h2>
+    <p>Freshly baked happiness, every day.</p>
+    <p>&copy; <span class="current-year"></span> Sweet Crumbs Bakery. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
