@@ -12,6 +12,7 @@
     <a class="brand" href="./index.html">
       <img src="./bakery-logo_c.png" alt="The Little Bakery">
     </a>
+
     <nav aria-label="Main navigation">
       <a href="./index.html">Home</a>
       <a href="./products.html">Products</a>
@@ -22,13 +23,28 @@
 
   <main class="page">
     <h1>Contact us</h1>
-    <p>Have a question about the bakery? Stop by and visit us.</p>
+    <p>Send us a message using the form below.</p>
 
-    <img
-      class="feature-image"
-      src="./bakery-storefront_c.png"
-      alt="The bakery storefront"
-    >
+    <div class="contact-layout">
+      <form class="contact-form" action="#" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" required></textarea>
+
+        <button class="button" type="submit">Send message</button>
+      </form>
+
+      <img
+        class="feature-image"
+        src="./bakery-storefront_c.png"
+        alt="The bakery storefront"
+      >
+    </div>
   </main>
 
   <footer class="site-footer">
