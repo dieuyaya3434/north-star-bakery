@@ -17,17 +17,18 @@ function filterProducts() {
   productCards.forEach((card) => {
     const name = (card.dataset.name || "").toLowerCase();
     const category = card.dataset.category || "";
+
     const matchesSearch = name.includes(searchTerm);
     const matchesCategory =
       selectedCategory === "all" || category === selectedCategory;
-    const shouldShow = matchesSearch && matchesCategory;
+    const isVisible = matchesSearch && matchesCategory;
 
-    card.hidden = !shouldShow;
-    if (shouldShow) visibleCount += 1;
+    card.hidden = !isVisible;
+    if (isVisible) visibleCount += 1;
   });
 
   if (noResults) {
-    noResults.hidden = visibleCount !== 0;
+    noResults.hidden = visibleCount > 0;
   }
 }
 
