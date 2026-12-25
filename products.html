@@ -1,82 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse breads, pastries, and bakery favorites from Sweet Crumbs.">
-  <title>Products | Sweet Crumbs Bakery</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>Products | The Little Bakery</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">Sweet Crumbs Bakery</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="products.html" aria-current="page">Products</a>
-      <a href="contact.html">Contact</a>
+    <a class="brand" href="./index.html">
+      <img src="./bakery-logo_c.png" alt="The Little Bakery">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+      <a href="./products.html">Products</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <section class="page-heading">
-      <p class="eyebrow">Fresh from the oven</p>
-      <h1>Our products</h1>
-      <p>Browse a few bakery favorites. Selection may vary by day.</p>
-    </section>
+  <main class="page">
+    <h1>Our products</h1>
+    <p>Browse a few bakery favorites. Ask us what’s available today.</p>
 
-    <section class="product-tools" aria-label="Find products">
-      <div class="form-field">
-        <label for="product-search">Search</label>
+    <div class="product-filters">
+      <label>
+        Search
         <input id="product-search" type="search" placeholder="Search products">
-      </div>
-      <div class="form-field">
-        <label for="category-filter">Category</label>
+      </label>
+
+      <label>
+        Category
         <select id="category-filter">
           <option value="all">All products</option>
           <option value="bread">Bread</option>
-          <option value="pastry">Pastries</option>
-          <option value="cake">Cakes</option>
+          <option value="favorites">Bakery favorites</option>
         </select>
-      </div>
-    </section>
+      </label>
+    </div>
 
-    <p id="no-results" class="notice" hidden>No products match your search.</p>
-
-    <section class="product-grid" aria-label="Products">
-      <article class="product-card" data-category="bread">
-        <img src="./images/bakery-signature-loaf_c.png" alt="Signature bakery loaf">
-        <div class="product-card-copy">
-          <h2>Signature loaf</h2>
-          <p>A hearty loaf with a crisp crust, baked fresh.</p>
-          <p class="price">Ask in store for today's price</p>
-        </div>
+    <section class="product-grid" id="product-list" aria-label="Bakery products">
+      <article class="product-card" data-name="signature loaf bread" data-category="bread">
+        <img src="./bakery-signature-loaf_c.png" alt="The bakery's signature loaf">
+        <h2>Signature loaf</h2>
+        <p>A hearty loaf with a crisp crust, baked fresh.</p>
+        <p>Ask in store for today’s price.</p>
       </article>
 
-      <article class="product-card" data-category="pastry">
-        <img src="./images/bakery-feature-small_c.png" alt="Fresh bakery pastry">
-        <div class="product-card-copy">
-          <h2>Pastry of the day</h2>
-          <p>A rotating selection of freshly baked pastries.</p>
-          <p class="price">Ask in store for today's price</p>
-        </div>
+      <article class="product-card" data-name="bakery favorites fresh bakes" data-category="favorites">
+        <img src="./bakery-feature-small_c.png" alt="A selection of bakery favorites">
+        <h2>Bakery favorites</h2>
+        <p>Discover a selection of freshly baked treats.</p>
+        <p>Ask in store for today’s selection.</p>
       </article>
 
-      <article class="product-card" data-category="cake">
-        <img src="./images/bakery-feature-large_c.png" alt="Bakery cakes and treats">
-        <div class="product-card-copy">
-          <h2>Celebration treats</h2>
-          <p>Ask us about cakes and treats for special occasions.</p>
-          <p class="price">Contact us for details</p>
-        </div>
+      <article class="product-card" data-name="bakery selection cakes treats" data-category="favorites">
+        <img src="./bakery-feature-large_c.png" alt="A display of bakery items">
+        <h2>Fresh from the bakery</h2>
+        <p>Ask us about today’s available treats.</p>
+        <p>Contact us for details.</p>
       </article>
     </section>
+
+    <p id="no-results" class="no-results" hidden>No products match your search.</p>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span data-year></span> Sweet Crumbs Bakery</p>
-    <a href="contact.html">Contact us</a>
+    <p>&copy; <span class="year"></span> The Little Bakery</p>
   </footer>
 </body>
 </html>
