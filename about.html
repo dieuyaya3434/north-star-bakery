@@ -1,148 +1,45 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sweet Crumbs Bakery | Home</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about the people and care behind Sweet Crumbs Bakery.">
+  <title>About | Sweet Crumbs Bakery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-<header class="header">
-    <a href="index.html" class="logo">Sweet Crumbs<span>.</span></a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
-
-    <nav class="navbar">
-        <a href="index.html" class="active">Home</a>
-        <a href="products.html">Our Products</a>
-        <a href="contact.html">Contact</a>
-        <span class="cart-count">Cart: 0</span>
+  <header class="site-header">
+    <a class="logo" href="index.html">Sweet Crumbs Bakery</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="products.html">Products</a>
+      <a href="contact.html">Contact</a>
     </nav>
-</header>
+  </header>
 
-<main>
-    <section class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">FRESHLY BAKED WITH LOVE</p>
-            <h1>A Little Sweetness Makes Life Better.</h1>
-            <p>
-                Discover delicious cakes, fresh bread, pastries
-                and treats made with love every single day.
-            </p>
-            <a href="products.html" class="btn">Explore Our Products</a>
-        </div>
+  <main>
+    <section class="page-heading">
+      <p class="eyebrow">Our story</p>
+      <h1>About our bakery</h1>
+      <p>Good baking starts with care, patience, and ingredients we believe in.</p>
     </section>
 
-    <section class="welcome section">
-        <div class="section-heading">
-            <p class="eyebrow">WELCOME TO OUR BAKERY</p>
-            <h2>Fresh From Our Oven</h2>
-            <p>
-                We believe every bite should bring a smile.
-                Our bakery uses quality ingredients and traditional
-                recipes to make every treat special.
-            </p>
-        </div>
-
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">🥐</div>
-                <h3>Freshly Baked</h3>
-                <p>Our baked goods are prepared fresh with care.</p>
-            </div>
-
-            <div class="feature">
-                <div class="feature-icon">❤️</div>
-                <h3>Made With Love</h3>
-                <p>Every recipe is created with passion and attention.</p>
-            </div>
-
-            <div class="feature">
-                <div class="feature-icon">🌾</div>
-                <h3>Quality Ingredients</h3>
-                <p>We choose delicious, quality ingredients for you.</p>
-            </div>
-        </div>
+    <section class="split-section section">
+      <img src="bakery-feature-large_c.png" alt="A selection of bakery favorites">
+      <div>
+        <h2>Made fresh, shared with care</h2>
+        <p>Sweet Crumbs is a neighborhood bakery serving freshly prepared breads, pastries, and cakes.</p>
+        <p>Whether you’re stopping in for a quick treat or planning something special, we’re glad to be part of your day.</p>
+        <a class="button" href="contact.html">Visit or contact us</a>
+      </div>
     </section>
+  </main>
 
-    <section class="featured section">
-        <div class="section-heading">
-            <p class="eyebrow">OUR FAVORITES</p>
-            <h2>Customer Favorites</h2>
-        </div>
-
-        <div class="product-grid">
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
-                     alt="Chocolate cake">
-                <div class="product-info">
-                    <h3>Chocolate Cake</h3>
-                    <p>Rich, soft and delicious chocolate cake.</p>
-                    <span class="price">$25.00</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700"
-                     alt="Fresh croissants">
-                <div class="product-info">
-                    <h3>Butter Croissants</h3>
-                    <p>Golden, flaky and freshly baked.</p>
-                    <span class="price">$4.00</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700"
-                     alt="Fresh bread">
-                <div class="product-info">
-                    <h3>Fresh Bread</h3>
-                    <p>Soft inside with a perfectly crisp crust.</p>
-                    <span class="price">$6.00</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-        </div>
-
-        <div class="center">
-            <a href="products.html" class="btn">View All Products</a>
-        </div>
-    </section>
-
-    <section class="about section">
-        <div class="about-content">
-            <p class="eyebrow">OUR STORY</p>
-            <h2>Baked Fresh. Shared With Love.</h2>
-            <p>
-                Sweet Crumbs Bakery was created from a love of
-                baking and bringing people together. From everyday
-                bread to special celebration cakes, we make treats
-                that turn ordinary moments into wonderful memories.
-            </p>
-            <a href="contact.html" class="btn">Get In Touch</a>
-        </div>
-    </section>
-
-    <section class="audio-section">
-        <h2>Enjoy Our Bakery Welcome Song</h2>
-        <p>Listen to our special bakery welcome music.</p>
-        <audio controls>
-            <source src="bakery-welcome.mp3" type="audio/mpeg">
-            Your browser does not support audio.
-        </audio>
-    </section>
-</main>
-
-<footer class="footer">
-    <h2>Sweet Crumbs<span>.</span></h2>
-    <p>Freshly baked happiness, every day.</p>
-    <p>&copy; <span class="current-year"></span> Sweet Crumbs Bakery. All rights reserved.</p>
-</footer>
-
+  <footer class="site-footer">
+    <p>&copy; <span data-year></span> Sweet Crumbs Bakery</p>
+    <a href="contact.html">Contact us</a>
+  </footer>
 </body>
 </html>
