@@ -1,10 +1,18 @@
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+
   const form = document.getElementById("contactForm");
   const pickup = document.getElementById("pickup");
   const details = document.getElementById("itemDetails");
 
-  form.addEventListener("submit", function(event) {
+  // Stop if the form fields cannot be found
+  if (!form || !pickup || !details) {
+    console.error("Contact form fields not found. Check the IDs.");
+    return;
+  }
+
+  form.addEventListener("submit", function (event) {
 
     const today = new Date();
 
@@ -13,61 +21,47 @@
       String(today.getMonth() + 1).padStart(2, "0") + "-" +
       String(today.getDate()).padStart(2, "0");
 
-    // Validation 1 and 2: Pickup date
-    if (pickup.value === "") {
+    pickup.setCustomValidity("");
+    details.setCustomValidity("");
 
+    // Validation 1: Pickup date required
+    if (pickup.value === "") {
       pickup.setCustomValidity(
         "Please select a pickup date."
       );
+    }
 
-    } else if (pickup.value < currentDate) {
-
+    // Validation 2: No past pickup dates
+    else if (pickup.value < currentDate) {
       pickup.setCustomValidity(
         "Please choose a different date."
       );
-
-    } else {
-
-      pickup.setCustomValidity("");
-
     }
 
-    // Validation 3: Item details
+    // Validation 3: Item details required
     if (details.value.trim() === "") {
-
       details.setCustomValidity(
         "Please enter item details or your question."
       );
-
-    } else {
-
-      details.setCustomValidity("");
-
     }
 
-    // Prevent form submission if validation fails
+    // Prevent submission if errors exist
     if (!form.checkValidity()) {
-
       event.preventDefault();
-
       form.reportValidity();
-
     }
 
   });
 
-  // Clear pickup date error when changed
-  pickup.addEventListener("change", function() {
-
+  // Clear date error when changed
+  pickup.addEventListener("change", function () {
     pickup.setCustomValidity("");
-
   });
 
-  // Clear item details error when typing
-  details.addEventListener("input", function() {
-
+  // Clear details error when typing
+  details.addEventListener("input", function () {
     details.setCustomValidity("");
-
   });
 
+});
 </script>
