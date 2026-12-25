@@ -3,52 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>North Star Bakery | Home</title>
+  <meta name="description" content="Fresh bread, pastries, and cakes from our neighborhood bakery.">
+  <title>Home | Sweet Crumbs Bakery</title>
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <img src="bakery-logo_c.png" alt="North Star Bakery logo">
-    <h1>North Star Bakery</h1>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
+  <header class="site-header">
+    <a class="logo" href="index.html">Sweet Crumbs Bakery</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
+      <a href="products.html">Products</a>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <main>
-    <h2>Fresh from our oven to your table</h2>
-    <p>Welcome to North Star Bakery, your neighborhood stop for handmade breads, pastries, and celebration cakes.</p>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Baked fresh every day</p>
+        <h1>A little something wonderful, fresh from the oven.</h1>
+        <p>Discover handcrafted breads, pastries, and cakes made with care.</p>
+        <a class="button" href="products.html">Explore our bakery</a>
+      </div>
+      <img src="bakery-storefront_c.png" alt="The Sweet Crumbs Bakery storefront">
+    </section>
 
-    <h2>What we’re known for</h2>
-    <p>Small-batch baking, welcoming service, and treats made for sharing.</p>
+    <section class="welcome section">
+      <div>
+        <p class="eyebrow">Welcome</p>
+        <h2>A welcome from our bakery</h2>
+        <p>Take a moment to hear a short greeting from our bakery.</p>
+        <audio controls preload="metadata" aria-label="Welcome message from the bakery">
+          <source src="bakery-welcome_c.mp3" type="audio/mpeg">
+          <source src="bakery-welcome-mixed_c.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+          You can still visit us in person or contact us for more information.
+        </audio>
+      </div>
+      <img src="bakery-feature-large_c.png" alt="Freshly baked goods from our bakery">
+    </section>
 
-    <h2>Featured item of the week</h2>
-    <picture>
-      <source media="(max-width: 600px)" srcset="bakery-feature-small_c.png">
-      <img src="bakery-feature-small_c.png" alt="This week's featured bakery item">
-    </picture>
-
-    <figure>
-      <img src="bakery-signature-loaf_c.png" alt="Golden-crusted North Star Bakery signature loaf">
-      <figcaption>Our Signature Loaf, baked fresh for your table.</figcaption>
-    </figure>
-
-    <h2>Visit us</h2>
-    <p>Find us in the neighborhood. See our Contact page for the address and hours.</p>
-    <p><a href="contact.html">Ask a question or request a pre-order</a></p>
-
-    <h2>A welcome from our bakery</h2>
-    <audio controls>
-      <source src="bakery-welcome.mp3" type="audio/mpeg">
-      Your browser does not support audio playback.
-    </audio>
+    <section class="section">
+      <p class="eyebrow">Made with care</p>
+      <h2>Something for every day</h2>
+      <p>Pick up a loaf for dinner, a pastry for the morning, or a cake for a celebration.</p>
+      <a class="text-link" href="products.html">See our products →</a>
+    </section>
   </main>
 
-  <footer>
-    <p>North Star Bakery — baked with care for our community.</p>
+  <footer class="site-footer">
+    <p>&copy; <span data-year></span> Sweet Crumbs Bakery</p>
+    <a href="contact.html">Contact us</a>
   </footer>
 </body>
 </html>
