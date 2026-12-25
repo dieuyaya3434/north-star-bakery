@@ -2,6 +2,7 @@
 <script>
   const form = document.getElementById("contactForm");
   const pickup = document.getElementById("pickup");
+  const details = document.getElementById("itemDetails");
 
   form.addEventListener("submit", function(event) {
 
@@ -12,14 +13,18 @@
       String(today.getMonth() + 1).padStart(2, "0") + "-" +
       String(today.getDate()).padStart(2, "0");
 
-    // Check if pickup date is in the past
-    if (pickup.value !== "" && pickup.value < currentDate) {
+    // Validation 1 and 2: Pickup date
+    if (pickup.value === "") {
 
-      event.preventDefault();
+      pickup.setCustomValidity(
+        "Please select a pickup date."
+      );
 
-      pickup.setCustomValidity("Please choose a different date.");
+    } else if (pickup.value < currentDate) {
 
-      pickup.reportValidity();
+      pickup.setCustomValidity(
+        "Please choose a different date."
+      );
 
     } else {
 
@@ -27,11 +32,42 @@
 
     }
 
+    // Validation 3: Item details
+    if (details.value.trim() === "") {
+
+      details.setCustomValidity(
+        "Please enter item details or your question."
+      );
+
+    } else {
+
+      details.setCustomValidity("");
+
+    }
+
+    // Prevent form submission if validation fails
+    if (!form.checkValidity()) {
+
+      event.preventDefault();
+
+      form.reportValidity();
+
+    }
+
   });
 
-  // Remove the date error when the customer changes the date
+  // Clear pickup date error when changed
   pickup.addEventListener("change", function() {
+
     pickup.setCustomValidity("");
+
+  });
+
+  // Clear item details error when typing
+  details.addEventListener("input", function() {
+
+    details.setCustomValidity("");
+
   });
 
 </script>
