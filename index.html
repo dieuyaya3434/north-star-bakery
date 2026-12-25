@@ -1,60 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Fresh bread, pastries, and cakes from our neighborhood bakery.">
-  <title>Home | Sweet Crumbs Bakery</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>The Little Bakery</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">Sweet Crumbs Bakery</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="about.html">About</a>
-      <a href="products.html">Products</a>
-      <a href="contact.html">Contact</a>
+    <a class="brand" href="./index.html">
+      <img src="./bakery-logo_c.png" alt="The Little Bakery">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+      <a href="./products.html">Products</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Baked fresh every day</p>
-        <h1>A little something wonderful, fresh from the oven.</h1>
-        <p>Discover handcrafted breads, pastries, and cakes made with care.</p>
-        <a class="button" href="products.html">Explore our bakery</a>
+      <div>
+        <p class="eyebrow">Fresh from our ovens</p>
+        <h1>Good baking, made with care.</h1>
+        <p>Find a fresh favorite and enjoy a little something from the bakery.</p>
+        <a class="button" href="./products.html">Explore our products</a>
       </div>
-      <img src="./images/bakery-storefront_c.png" alt="The Sweet Crumbs Bakery storefront">
+      <img src="./bakery-feature-large_c.png" alt="A selection of bakery items">
     </section>
 
-    <section class="welcome section">
+    <section class="split-section">
+      <img src="./bakery-feature-small_c.png" alt="Bakery favorites">
       <div>
-        <p class="eyebrow">Welcome</p>
-        <h2>A welcome from our bakery</h2>
-        <p>Take a moment to hear a short greeting from our bakery.</p>
-        <audio controls preload="metadata" aria-label="Welcome message from the bakery">
+        <h2>Welcome to our bakery</h2>
+        <p>We’re glad you’re here. Take a look around and discover what’s fresh.</p>
+        <audio controls preload="none">
           <source src="./bakery-welcome_c.mp3" type="audio/mpeg">
-          <source src="./bakery-welcome-mixed_c.mp3" type="audio/mpeg">
           Your browser does not support audio playback.
         </audio>
       </div>
-      <img src="./images/bakery-feature-large_c.png" alt="Freshly baked goods from our bakery">
     </section>
 
-    <section class="section">
-      <p class="eyebrow">Made with care</p>
-      <h2>Something for every day</h2>
-      <p>Pick up a loaf for dinner, a pastry for the morning, or a cake for a celebration.</p>
-      <a class="text-link" href="products.html">See our products →</a>
+    <section class="split-section">
+      <div>
+        <h2>Come visit</h2>
+        <p>Stop by the bakery or get in touch with a question.</p>
+        <a class="button" href="./contact.html">Contact us</a>
+      </div>
+      <img src="./bakery-storefront_c.png" alt="The bakery storefront">
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span data-year></span> Sweet Crumbs Bakery</p>
-    <a href="contact.html">Contact us</a>
+    <p>&copy; <span class="year"></span> The Little Bakery</p>
+    <audio controls preload="none">
+      <source src="./bakery-welcome-mixed_c.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
   </footer>
 </body>
 </html>
