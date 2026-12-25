@@ -1,112 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Products | Sweet Crumbs Bakery</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse breads, pastries, and bakery favorites from Sweet Crumbs.">
+  <title>Products | Sweet Crumbs Bakery</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-<header class="header">
-    <a href="index.html" class="logo">Sweet Crumbs<span>.</span></a>
-
-    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
-
-    <nav class="navbar">
-        <a href="index.html">Home</a>
-        <a href="products.html" class="active">Our Products</a>
-        <a href="contact.html">Contact</a>
-        <span class="cart-count">Cart: 0</span>
+  <header class="site-header">
+    <a class="logo" href="index.html">Sweet Crumbs Bakery</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="contact.html">Contact</a>
     </nav>
-</header>
+  </header>
 
-<main>
-    <section class="page-banner">
-        <p class="eyebrow">MADE FRESH EVERY DAY</p>
-        <h1>Our Delicious Products</h1>
-        <p>Find your favorite freshly baked treats.</p>
+  <main>
+    <section class="page-heading">
+      <p class="eyebrow">Fresh from the oven</p>
+      <h1>Our products</h1>
+      <p>Browse a few bakery favorites. Selection may vary by day.</p>
     </section>
 
-    <section class="section">
-        <div class="section-heading">
-            <h2>Explore Our Bakery</h2>
-            <p>Something delicious for every occasion.</p>
-        </div>
+    <section class="product-tools" aria-label="Find products">
+      <div class="form-field">
+        <label for="product-search">Search</label>
+        <input id="product-search" type="search" placeholder="Search products">
+      </div>
 
-        <div class="product-grid">
-
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
-                <div class="product-info">
-                    <h3>Chocolate Cake</h3>
-                    <p>Rich chocolate cake with creamy frosting.</p>
-                    <span class="price">$25.00</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700" alt="Strawberry cake">
-                <div class="product-info">
-                    <h3>Strawberry Cake</h3>
-                    <p>Sweet strawberry cake with fresh cream.</p>
-                    <span class="price">$28.00</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700" alt="Croissants">
-                <div class="product-info">
-                    <h3>Butter Croissants</h3>
-                    <p>Flaky and buttery French-style pastries.</p>
-                    <span class="price">$4.00</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700" alt="Fresh bread">
-                <div class="product-info">
-                    <h3>Fresh Bread</h3>
-                    <p>Traditional bread baked to perfection.</p>
-                    <span class="price">$6.00</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=700" alt="Cupcakes">
-                <div class="product-info">
-                    <h3>Vanilla Cupcakes</h3>
-                    <p>Soft vanilla cupcakes with creamy icing.</p>
-                    <span class="price">$3.50</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-
-            <article class="product-card">
-                <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=700" alt="Cookies">
-                <div class="product-info">
-                    <h3>Chocolate Cookies</h3>
-                    <p>Crunchy on the outside and soft inside.</p>
-                    <span class="price">$2.50</span>
-                    <button class="btn add-to-cart">Add to Cart</button>
-                </div>
-            </article>
-
-        </div>
+      <div class="form-field">
+        <label for="category-filter">Category</label>
+        <select id="category-filter">
+          <option value="all">All products</option>
+          <option value="bread">Bread</option>
+          <option value="pastry">Pastries</option>
+          <option value="cake">Cakes</option>
+        </select>
+      </div>
     </section>
-</main>
 
-<footer class="footer">
-    <h2>Sweet Crumbs<span>.</span></h2>
-    <p>Freshly baked happiness, every day.</p>
-    <p>&copy; <span class="current-year"></span> Sweet Crumbs Bakery. All rights reserved.</p>
-</footer>
+    <p id="no-results" class="notice" hidden>No products match your search.</p>
 
+    <section class="product-grid" aria-label="Products">
+      <article class="product-card" data-category="bread">
+        <img src="bakery-signature-loaf_c.png" alt="Signature bakery loaf">
+        <div class="product-card-copy">
+          <h2>Signature loaf</h2>
+          <p>A hearty loaf with a crisp crust, baked fresh.</p>
+          <p class="price">Ask in store for today's price</p>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="pastry">
+        <img src="bakery-feature-small_c.png" alt="Fresh bakery pastry">
+        <div class="product-card-copy">
+          <h2>Pastry of the day</h2>
+          <p>A rotating selection of freshly baked pastries.</p>
+          <p class="price">Ask in store for today's price</p>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="cake">
+        <img src="bakery-feature-large_c.png" alt="Bakery cakes and treats">
+        <div class="product-card-copy">
+          <h2>Celebration treats</h2>
+          <p>Ask us about cakes and treats for special occasions.</p>
+          <p class="price">Contact us for details</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span data-year></span> Sweet Crumbs Bakery</p>
+    <a href="contact.html">Contact us</a>
+  </footer>
 </body>
 </html>
