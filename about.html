@@ -1,45 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn about the people and care behind Sweet Crumbs Bakery.">
-  <title>About | Sweet Crumbs Bakery</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>About | The Little Bakery</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">Sweet Crumbs Bakery</a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="products.html">Products</a>
-      <a href="contact.html">Contact</a>
+    <a class="brand" href="./index.html">
+      <img src="./bakery-logo_c.png" alt="The Little Bakery">
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./index.html">Home</a>
+      <a href="./products.html">Products</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <section class="page-heading">
-      <p class="eyebrow">Our story</p>
-      <h1>About our bakery</h1>
-      <p>Good baking starts with care, patience, and ingredients we believe in.</p>
-    </section>
+  <main class="page">
+    <h1>About our bakery</h1>
+    <p>We’re a neighborhood bakery sharing fresh bakes and thoughtful service. We believe a good loaf or treat can make an ordinary day a little better.</p>
 
-    <section class="split-section section">
-      <img src="./images/bakery-feature-large_c.png" alt="A selection of bakery favorites">
-      <div>
-        <h2>Made fresh, shared with care</h2>
-        <p>Sweet Crumbs is a neighborhood bakery serving freshly prepared breads, pastries, and cakes.</p>
-        <p>Whether you’re stopping in for a quick treat or planning something special, we’re glad to be part of your day.</p>
-        <a class="button" href="contact.html">Visit or contact us</a>
-      </div>
-    </section>
+    <img class="feature-image"
+         src="./bakery-signature-loaf_c.png"
+         alt="The bakery's signature loaf">
+
+    <h2>Made with care</h2>
+    <p>Our bakery is a welcoming place to find a fresh favorite, whether you’re stopping in for a loaf or picking up something to share.</p>
+
+    <img class="feature-image"
+         src="./bakery-storefront_c.png"
+         alt="The bakery storefront">
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span data-year></span> Sweet Crumbs Bakery</p>
-    <a href="contact.html">Contact us</a>
+    <p>&copy; <span class="year"></span> The Little Bakery</p>
   </footer>
 </body>
 </html>
