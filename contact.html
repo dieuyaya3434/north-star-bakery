@@ -1,204 +1,37 @@
 
-<!DOCTYPE html>
-<html lang="en">
+<script>
+  const form = document.getElementById("contactForm");
+  const pickup = document.getElementById("pickup");
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  form.addEventListener("submit", function(event) {
 
-  <title>Contact Us | Bakery</title>
+    const today = new Date();
 
-  <link rel="stylesheet" href="style.css">
-</head>
+    const currentDate =
+      today.getFullYear() + "-" +
+      String(today.getMonth() + 1).padStart(2, "0") + "-" +
+      String(today.getDate()).padStart(2, "0");
 
-<body>
+    // Check if pickup date is in the past
+    if (pickup.value !== "" && pickup.value < currentDate) {
 
-  <main class="contact-container">
+      event.preventDefault();
 
-    <h2>Send us an inquiry</h2>
+      pickup.setCustomValidity("Please choose a different date.");
 
-    <p>
-      Use this form to request a pre-order or ask a question.
-      Submitting the form does not confirm an order.
-    </p>
+      pickup.reportValidity();
 
-    <form id="contactForm" novalidate>
+    } else {
 
-      <!-- NAME -->
-      <label for="name">Name</label>
-      <input
-        type="text"
-        id="name"
-        name="name"
-        required
-      >
+      pickup.setCustomValidity("");
 
-      <!-- EMAIL -->
-      <label for="email">Email</label>
-      <input
-        type="email"
-        id="email"
-        name="email"
-        required
-      >
-      <p id="emailError" class="error-message"></p>
+    }
 
-      <!-- PICKUP DATE -->
-      <label for="pickup">Pickup date</label>
-      <input
-        type="date"
-        id="pickup"
-        name="pickup"
-        required
-      >
-      <p id="dateError" class="error-message"></p>
+  });
 
-      <!-- REQUEST TYPE -->
-      <label for="requestType">Request type</label>
-      <select
-        id="requestType"
-        name="requestType"
-        required
-      >
-        <option value="Pre-order">Pre-order</option>
-        <option value="Question">Question</option>
-      </select>
+  // Remove the date error when the customer changes the date
+  pickup.addEventListener("change", function() {
+    pickup.setCustomValidity("");
+  });
 
-      <!-- ITEM DETAILS -->
-      <label for="itemDetails">Item details or question</label>
-      <textarea
-        id="itemDetails"
-        name="itemDetails"
-        rows="6"
-        required
-      ></textarea>
-      <p id="detailsError" class="error-message"></p>
-
-      <!-- ALLERGY NOTES -->
-      <label for="allergies">
-        Allergy notes, if applicable
-      </label>
-      <textarea
-        id="allergies"
-        name="allergies"
-        rows="4"
-      ></textarea>
-
-      <!-- SUBMIT -->
-      <button type="submit">Send inquiry</button>
-
-    </form>
-
-    <h2>Location &amp; hours</h2>
-
-  </main>
-
-  <script>
-
-    document.addEventListener("DOMContentLoaded", function () {
-
-      const form = document.getElementById("contactForm");
-
-      const email = document.getElementById("email");
-      const pickup = document.getElementById("pickup");
-      const details = document.getElementById("itemDetails");
-
-      const emailError = document.getElementById("emailError");
-      const dateError = document.getElementById("dateError");
-      const detailsError = document.getElementById("detailsError");
-
-      if (!form || !email || !pickup || !details ||
-          !emailError || !dateError || !detailsError) {
-        console.error("Contact form elements are missing.");
-        return;
-      }
-
-      // FORM VALIDATION
-      form.addEventListener("submit", function (event) {
-
-        let hasErrors = false;
-
-        // Clear previous messages
-        emailError.textContent = "";
-        dateError.textContent = "";
-        detailsError.textContent = "";
-
-        // EMAIL VALIDATION
-        if (email.value.trim() === "") {
-
-          emailError.textContent =
-            "Please enter your email address.";
-
-          hasErrors = true;
-
-        } else if (!email.validity.valid) {
-
-          emailError.textContent =
-            "Please enter a valid email address.";
-
-          hasErrors = true;
-
-        }
-
-        // PICKUP DATE VALIDATION
-        const today = new Date();
-
-        const currentDate =
-          today.getFullYear() + "-" +
-          String(today.getMonth() + 1).padStart(2, "0") + "-" +
-          String(today.getDate()).padStart(2, "0");
-
-        if (pickup.value === "") {
-
-          dateError.textContent =
-            "Please select a pickup date.";
-
-          hasErrors = true;
-
-        } else if (pickup.value < currentDate) {
-
-          dateError.textContent =
-            "Please choose a different date.";
-
-          hasErrors = true;
-
-        }
-
-        // ITEM DETAILS VALIDATION
-        if (details.value.trim() === "") {
-
-          detailsError.textContent =
-            "Please fill out this field.";
-
-          hasErrors = true;
-
-        }
-
-        // PREVENT SUBMISSION IF ERRORS EXIST
-        if (hasErrors) {
-          event.preventDefault();
-        }
-
-      });
-
-      // CLEAR EMAIL ERROR
-      email.addEventListener("input", function () {
-        emailError.textContent = "";
-      });
-
-      // CLEAR DATE ERROR
-      pickup.addEventListener("change", function () {
-        dateError.textContent = "";
-      });
-
-      // CLEAR DETAILS ERROR
-      details.addEventListener("input", function () {
-        detailsError.textContent = "";
-      });
-
-    });
-
-  </script>
-
-</body>
-</html>
+</script>
