@@ -1,39 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>North Star Bakery | Products</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Products | Sweet Crumbs Bakery</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <img src="bakery-logo_c.png" alt="North Star Bakery logo">
-    <h1>Our Products</h1>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+
+<header class="header">
+    <a href="index.html" class="logo">Sweet Crumbs<span>.</span></a>
+
+    <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Our Products</a>
+        <a href="contact.html">Contact</a>
+        <span class="cart-count">Cart: 0</span>
     </nav>
-  </header>
+</header>
 
-  <main>
-    <h2>Breads</h2>
-    <p>Fresh loaves for everyday meals and special gatherings. Prices: $4–$10.</p>
-    <img src="bakery-signature-loaf_c.png" alt="Freshly baked signature loaf from North Star Bakery">
+<main>
+    <section class="page-banner">
+        <p class="eyebrow">MADE FRESH EVERY DAY</p>
+        <h1>Our Delicious Products</h1>
+        <p>Find your favorite freshly baked treats.</p>
+    </section>
 
-    <h2>Pastries</h2>
-    <p>A rotating selection of sweet and savory pastries. Prices: $3–$7 each.</p>
+    <section class="section">
+        <div class="section-heading">
+            <h2>Explore Our Bakery</h2>
+            <p>Something delicious for every occasion.</p>
+        </div>
 
-    <h2>Cakes</h2>
-    <p>Cakes for birthdays, celebrations, and get-togethers. Prices: $25–$60, depending on size and design.</p>
+        <div class="product-grid">
 
-    <p>For availability or a custom request, <a href="contact.html">contact us</a>. We do not take online payments.</p>
-  </main>
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700" alt="Chocolate cake">
+                <div class="product-info">
+                    <h3>Chocolate Cake</h3>
+                    <p>Rich chocolate cake with creamy frosting.</p>
+                    <span class="price">$25.00</span>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                </div>
+            </article>
 
-  <footer>
-    <p>North Star Bakery — baked with care for our community.</p>
-  </footer>
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700" alt="Strawberry cake">
+                <div class="product-info">
+                    <h3>Strawberry Cake</h3>
+                    <p>Sweet strawberry cake with fresh cream.</p>
+                    <span class="price">$28.00</span>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700" alt="Croissants">
+                <div class="product-info">
+                    <h3>Butter Croissants</h3>
+                    <p>Flaky and buttery French-style pastries.</p>
+                    <span class="price">$4.00</span>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700" alt="Fresh bread">
+                <div class="product-info">
+                    <h3>Fresh Bread</h3>
+                    <p>Traditional bread baked to perfection.</p>
+                    <span class="price">$6.00</span>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=700" alt="Cupcakes">
+                <div class="product-info">
+                    <h3>Vanilla Cupcakes</h3>
+                    <p>Soft vanilla cupcakes with creamy icing.</p>
+                    <span class="price">$3.50</span>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=700" alt="Cookies">
+                <div class="product-info">
+                    <h3>Chocolate Cookies</h3>
+                    <p>Crunchy on the outside and soft inside.</p>
+                    <span class="price">$2.50</span>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <h2>Sweet Crumbs<span>.</span></h2>
+    <p>Freshly baked happiness, every day.</p>
+    <p>&copy; <span class="current-year"></span> Sweet Crumbs Bakery. All rights reserved.</p>
+</footer>
+
 </body>
 </html>
